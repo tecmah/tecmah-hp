@@ -37,8 +37,9 @@ export const ceoProfile: CeoProfile = {
 
 // 代表者個人の通算値。会社（TECMAH）としての支援実績（/case-studies）とは別物なのでラベルで区別する。
 export const ceoMetrics: readonly CeoMetric[] = [
-  { value: "12年", label: "開発・マネジメントの実務経験（2014年〜）" },
-  { value: "20件以上", label: "参画プロジェクト（代表者個人の通算）" },
+  { value: "10年以上", label: "開発・マネジメントの実務経験" },
+  { value: "15件以上", label: "参画プロジェクト（代表者個人の通算）" },
+  { value: "8領域", label: "ドメイン経験（教育・人材・不動産・保険・ヘルスケアほか）" },
   { value: "2020年〜", label: "フルリモートでのプロジェクト推進" }
 ];
 
