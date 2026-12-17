@@ -5,6 +5,11 @@ import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import { pageMeta } from "../data/content";
 import { ceoProfile, ceoMetrics, ceoAchievements, careerHighlights } from "../data/ceo-profile";
+
+// 人が読むページでは直近の経歴を先に見せ、それより前は折りたたむ（全文は /llms-full.txt にも載せている）
+const RECENT_CAREER_COUNT = 6;
+const recentCareer = careerHighlights.slice(0, RECENT_CAREER_COUNT);
+const olderCareer = careerHighlights.slice(RECENT_CAREER_COUNT);
 import CTASection from "../components/CTASection.astro";
 
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>`;
@@ -209,7 +214,7 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
               <div class="info-section">
                 <h4 class="info-label">主な経歴</h4>
                 <ol class="career-list" role="list">
-                  {careerHighlights.map((c) => (
+                  {recentCareer.map((c) => (
                     <li class="career-item">
                       <span class="career-period">{c.period}</span>
                       <div class="career-body">
@@ -222,6 +227,25 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
                     </li>
                   ))}
                 </ol>
+                {olderCareer.length > 0 && (
+                  <details class="career-more">
+                    <summary>それ以前の経歴を見る（{olderCareer.length}件）</summary>
+                    <ol class="career-list" role="list">
+                      {olderCareer.map((c) => (
+                        <li class="career-item">
+                          <span class="career-period">{c.period}</span>
+                          <div class="career-body">
+                            <p class="career-org">
+                              {c.organization}
+                              <span class="career-role">{c.role}</span>
+                            </p>
+                            <p class="career-summary">{c.summary}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
                 <p class="career-note">
                   在籍先・参画先の社名は、守秘義務および取引先の情報管理方針に配慮して領域表記としています。詳細は個別にご提示します。
                 </p>
@@ -653,6 +677,17 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
   }
 
   /* 主な経歴（抜粋） */
+  .career-more {
+    margin-top: 1rem;
+  }
+
+  .career-more summary {
+    cursor: pointer;
+    color: #34d399;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
   .achievement-list {
     display: grid;
     gap: 0.75rem;

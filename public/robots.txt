@@ -17,3 +17,8 @@ Allow: /contact
 Allow: /case-studies
 Allow: /ir
 Allow: /koukoku
+Allow: /blog
+
+# AI（LLM）向けの会社情報
+# https://www.tecmah.com/llms.txt
+# https://www.tecmah.com/llms-full.txt
