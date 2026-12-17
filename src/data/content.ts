@@ -174,6 +174,40 @@ export const services: ServiceInfo[] = [
   }
 ];
 
+// サービスごとの成果の数字（各サービスページと /llms-full.txt で使う）。値は代表が案件の実績から算出したもの。
+export interface ServiceOutcome {
+  metric: string;
+  value: string;
+  label: string;
+}
+
+export const serviceOutcomes: Record<string, ServiceOutcome[]> = {
+  "ai-data": [
+    { metric: "PoC成功率", value: "92%", label: "検証プロジェクト" },
+    { metric: "導入期間", value: "3ヶ月〜", label: "本番運用まで" },
+    { metric: "ROI改善", value: "200%+", label: "平均投資回収率" },
+    { metric: "本番データ移行", value: "91万件", label: "国家プロジェクト（GENIAC）で完遂" },
+    { metric: "検索処理", value: "約18倍", label: "表記ゆれの取りこぼしを解消し高速化" },
+    { metric: "クラウド費用", value: "月4.2万円減", label: "夜間・週末の自動停止設計" }
+  ],
+  "product-management": [
+    { metric: "生産性向上", value: "40%+", label: "開発チーム" },
+    { metric: "支援実績", value: "15社+", label: "スタートアップ〜大手" },
+    { metric: "自走化達成", value: "6ヶ月", label: "平均期間" },
+    { metric: "QCDS管理", value: "7名", label: "国家プロジェクトのTech PM（全体11名）" },
+    { metric: "チーム統括", value: "最大20名", label: "基幹システム開発" },
+    { metric: "フルリモート", value: "2020年〜", label: "リモートでのプロジェクト推進" }
+  ],
+  "dx-consulting": [
+    { metric: "事業計画策定", value: "20件+", label: "支援実績" },
+    { metric: "収益化達成率", value: "85%", label: "PoC→本番" },
+    { metric: "ROI改善", value: "150%+", label: "平均実績" },
+    { metric: "経営支援サービスの再設計", value: "11ヶ月", label: "中小企業向け・PM/業務コンサル" },
+    { metric: "人材データ活用", value: "9ヶ月", label: "Lead PM/データアナリスト" },
+    { metric: "ドメイン経験", value: "8領域", label: "教育・人材・不動産・保険・ヘルスケアほか" }
+  ],
+};
+
 // 実績事例
 export const caseStudies: CaseStudy[] = [
   {

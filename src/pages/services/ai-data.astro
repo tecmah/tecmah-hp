@@ -4,6 +4,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTASection from "../../components/CTASection.astro";
+import { serviceOutcomes } from "../../data/content";
 
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>`;
 
@@ -37,14 +38,7 @@ const service = {
       icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`
     }
   ],
-  outcomes: [
-    { metric: "PoC成功率", value: "92%", label: "検証プロジェクト" },
-    { metric: "導入期間", value: "3ヶ月〜", label: "本番運用まで" },
-    { metric: "ROI改善", value: "200%+", label: "平均投資回収率" },
-    { metric: "本番データ移行", value: "91万件", label: "国家プロジェクト（GENIAC）で完遂" },
-    { metric: "検索処理", value: "約18倍", label: "表記ゆれの取りこぼしを解消し高速化" },
-    { metric: "クラウド費用", value: "月4.2万円減", label: "夜間・週末の自動停止設計" }
-  ]
+  outcomes: serviceOutcomes["ai-data"]
 };
 ---
 

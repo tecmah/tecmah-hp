@@ -3,7 +3,7 @@
 // 人が読むページは要点に絞り、細かい経歴・実績の数字はここにまとめて
 // /llms.txt（概要）と /llms-full.txt（詳細）として配信する（llms.txt の慣習に合わせた Markdown）。
 // 文言・数字は content.ts / ceo-profile.ts を正とし、ここでは並べるだけ（二重管理しない）。
-import { company, services, caseStudies, navigation } from "./content";
+import { company, services, serviceOutcomes, caseStudies, navigation } from "./content";
 import { ceoProfile, ceoMetrics, ceoAchievements, careerHighlights } from "./ceo-profile";
 import { getNoteArticles, NOTE_PROFILE_URL } from "./note-feed";
 
@@ -53,7 +53,14 @@ export async function buildLlmsFullTxt(): Promise<string> {
     ...careerHighlights.map((c) => `- ${c.period}｜${c.organization}｜${c.role}: ${c.summary}`),
     "",
     "## サービスの詳細",
-    ...services.flatMap((s) => [`### ${s.title}`, s.description, ...s.features.map((f) => `- ${f}`), `- 詳細: ${site}${s.href}`, ""]),
+    ...services.flatMap((s) => [
+      `### ${s.title}`,
+      s.description,
+      ...s.features.map((f) => `- ${f}`),
+      ...(serviceOutcomes[s.id] ?? []).map((o) => `- 成果: ${o.metric} ${o.value}（${o.label}）`),
+      `- 詳細: ${site}${s.href}`,
+      ""
+    ]),
     "## 事例（会社としての支援実績。社名は匿名）",
     ...caseStudies.map(
       (c) => `- ${c.title}／${c.subtitle}（${c.industry}）: ${c.description}。成果: ${c.result.metric} ${c.result.value}（${c.result.description}） 詳細: ${site}/case-studies/${c.id}`
