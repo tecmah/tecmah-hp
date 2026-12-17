@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import { pageMeta } from "../data/content";
-import { ceoProfile, ceoMetrics, careerHighlights } from "../data/ceo-profile";
+import { ceoProfile, ceoMetrics, ceoAchievements, careerHighlights } from "../data/ceo-profile";
 import CTASection from "../components/CTASection.astro";
 
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>`;
@@ -152,7 +152,7 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
               <div class="info-section">
                 <h4 class="info-label">経歴・専門分野</h4>
                 <p class="info-text">
-                  通信・官公庁・医療などの基幹システム開発でキャリアを始め、事業会社・スタートアップでPdM/PMとして新規事業とプロダクト開発を推進。近年はAI・データ活用分野で複数社の支援に従事し、技術とビジネスの両面からアプローチする実践的な手法で、企業のデジタル変革を支援しています。
+                  通信・官公庁・医療などの基幹システム開発でキャリアを始め、事業会社・スタートアップでCTO・PdM・PMとして新規事業とプロダクト開発を推進。2023年からは生成AI（LLM・RAG・AIエージェント）の導入に軸足を置き、要件定義から自ら実装・本番運用までを担う「手を動かすPM（FDE）」として、大手企業や国家プロジェクトのAI導入を推進しています。普段の業務でもClaude Code等のAIエージェントを使った開発・業務自動化を日常的に運用しています。
                 </p>
               </div>
 
@@ -161,7 +161,23 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
                 <div class="skills-grid">
                   <div class="skill-item">
                     <span class="skill-dot"></span>
+                    生成AI導入PM（LLM・RAG・エージェント）
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-dot"></span>
+                    FDE（要件定義〜実装・本番移行）
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-dot"></span>
+                    AI駆動開発（Claude Code等）の導入
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-dot"></span>
                     プロダクトマネジメント
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-dot"></span>
+                    データ活用・KPI設計
                   </div>
                   <div class="skill-item">
                     <span class="skill-dot"></span>
@@ -169,33 +185,29 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
                   </div>
                   <div class="skill-item">
                     <span class="skill-dot"></span>
-                    生成AI・機械学習
+                    オフショア・リモートチーム運営
                   </div>
                   <div class="skill-item">
                     <span class="skill-dot"></span>
-                    DX戦略・実行
-                  </div>
-                  <div class="skill-item">
-                    <span class="skill-dot"></span>
-                    データ分析・活用
-                  </div>
-                  <div class="skill-item">
-                    <span class="skill-dot"></span>
-                    チームビルディング
-                  </div>
-                  <div class="skill-item">
-                    <span class="skill-dot"></span>
-                    アジャイル・スクラム
-                  </div>
-                  <div class="skill-item">
-                    <span class="skill-dot"></span>
-                    KPI・OKR設計
+                    Python / TypeScript
                   </div>
                 </div>
               </div>
 
               <div class="info-section">
-                <h4 class="info-label">主な経歴（抜粋）</h4>
+                <h4 class="info-label">直近の実績（数字）</h4>
+                <ul class="achievement-list" role="list">
+                  {ceoAchievements.map((a) => (
+                    <li class="achievement-item">
+                      <span class="achievement-value">{a.value}</span>
+                      <span class="achievement-label">{a.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="info-section">
+                <h4 class="info-label">主な経歴</h4>
                 <ol class="career-list" role="list">
                   {careerHighlights.map((c) => (
                     <li class="career-item">
@@ -371,11 +383,11 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
             <div class="timeline-dot"></div>
             <div class="timeline-content">
               <div class="timeline-header">
-                <h3 class="timeline-title">第2期 収益基盤の安定化</h3>
+                <h3 class="timeline-title">第2期 経営計画を公表</h3>
                 <span class="timeline-date">2026年7月〜</span>
               </div>
               <p class="timeline-text">
-                収益基盤の安定化を最優先に、生成AI活用支援における顧問・伴走型サービスの拡充に取り組んでいます。
+                生成AIの導入・実装支援の受託で収益基盤を固めながら、自動化できる自社事業の立ち上げに取り組んでいます。詳細は<a href="/ir/plan" class="link">経営計画</a>に掲載しています。
               </p>
             </div>
           </div>
@@ -641,6 +653,36 @@ const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><p
   }
 
   /* 主な経歴（抜粋） */
+  .achievement-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .achievement-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: rgba(16, 163, 127, 0.08);
+    border: 1px solid rgba(16, 163, 127, 0.25);
+  }
+
+  .achievement-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #34d399;
+  }
+
+  .achievement-label {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #d1d5db;
+  }
+
   .career-list {
     position: relative;
     list-style: none;

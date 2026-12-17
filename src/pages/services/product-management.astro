@@ -8,15 +8,15 @@ import CTASection from "../../components/CTASection.astro";
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>`;
 
 const service = {
-  title: "PdM/PM伴走・プロダクトマネジメント",
-  lead: "事業戦略とユーザー価値を軸に、プロダクトのグロースと組織の自走化を支援します。",
+  title: "AI導入PM・PMO / AI駆動開発の導入",
+  lead: "AIプロジェクトを、技術がわかるPMが前に進めます。",
   description:
-    "PdM/PMの不足を解消し、仮説検証からロードマップ、開発体制のマネジメントまで一貫して伴走します。",
+    "AI導入プロジェクトのPM/PMOとしてQCDSを管理し、Claude Code等を使ったAI駆動開発の開発プロセスをチームに導入します。",
   features: [
-    { title: "顧客課題・市場リサーチ", detail: "価値仮説の整理とユーザーインタビューによる検証" },
-    { title: "プロダクト戦略・ロードマップ", detail: "策定から優先順位付けまでハンズオンで支援" },
-    { title: "スクラム導入・チームマネジメント", detail: "開発チームへの伴走と生産性向上" },
-    { title: "PdM/PM人材育成", detail: "ナレッジ定着と組織の自走化支援" }
+    { title: "AI導入プロジェクトのPM/PMO", detail: "QCDSの管理、スコープと期待値の調整、顧客・ベンダー・社内の横断連携" },
+    { title: "要件定義と技術検討", detail: "技術的な実現性とビジネスの落としどころを同時に詰めます" },
+    { title: "AI駆動開発の導入", detail: "Claude Code等のAIエージェントを使う開発プロセス・ルール・レビュー体制を整えます" },
+    { title: "リモートチームの運営", detail: "フルリモート・オフショアを含むチームのタスク分解・進捗・品質管理" }
   ],
   process: [
     {
@@ -39,9 +39,9 @@ const service = {
     }
   ],
   outcomes: [
-    { metric: "生産性向上", value: "40%+", label: "開発チーム" },
-    { metric: "支援実績", value: "15社+", label: "スタートアップ〜大手" },
-    { metric: "自走化達成", value: "6ヶ月", label: "平均期間" }
+    { metric: "QCDS管理", value: "7名", label: "国家プロジェクトのTech PM（全体11名）" },
+    { metric: "チーム統括", value: "最大20名", label: "基幹システム開発" },
+    { metric: "フルリモート", value: "2020年〜", label: "リモートでのプロジェクト推進" }
   ]
 };
 ---
@@ -50,9 +50,9 @@ const service = {
   <Header />
   <main>
     <PageHero
-      titleHtml='<span class="gradient-text">プロダクト</span>の<br><span class="gradient-text">成長</span>と自走化を'
+      titleHtml='<span class="gradient-text">AIプロジェクト</span>を<br>前に進めるPM'
       subtitleHtml={`${service.lead}<br>${service.description}`}
-      badge="Product Management"
+      badge="AI Project Management"
       badgeIconHtml={badgeIcon}
     />
 
@@ -140,7 +140,7 @@ const service = {
     </section>
 
     <CTASection
-      titleHtml="プロダクトの成長課題<br>まずはご相談ください"
+      titleHtml="AI導入プロジェクトの<br>PM・PMOのご相談"
       subtitleHtml="スタートアップからエンタープライズまで、状況に応じた支援プランをご提案します。"
       primaryText="コンサルティングを予約する"
       primaryHref="/contact"

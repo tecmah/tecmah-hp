@@ -8,14 +8,14 @@ import CTASection from "../../components/CTASection.astro";
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>`;
 
 const service = {
-  title: "生成AI・データ活用支援",
-  lead: "生成AIとデータ分析で、事業の意思決定と価値創出を加速させます。",
+  title: "生成AI導入・実装支援（FDE）",
+  lead: "PoCで止まりがちな生成AIの導入を、本番で使われるところまで進めます。",
   description:
-    "構想整理からPoC、本番運用まで伴走し、ビジネスゴールに直結するアウトカムを設計・実装します。",
+    "LLM・RAG・AIエージェントの導入を、要件定義から実装・データ移行・本番運用まで自ら手を動かして推進します（FDE: Forward Deployed Engineer）。",
   features: [
-    { title: "生成AI活用領域の探索", detail: "ユースケース選定と優先順位付けを行い、価値創出の可能性を明確化" },
-    { title: "技術選定とプロトタイプ", detail: "Azure OpenAI / GPT-4o 等の技術選定と検証環境の構築" },
-    { title: "運用ガバナンス整備", detail: "MLOps 体制の整備とチームへの定着支援" }
+    { title: "ユースケース選定と要件定義", detail: "業務と入力データを確かめ、効果を測れる形で優先順位を決めます" },
+    { title: "RAG・AIエージェントの実装", detail: "主要なLLM（Claude・GPT・Gemini等）から用途に合うものを選び、評価しながら実装します" },
+    { title: "本番移行・運用と定着", detail: "データ移行、品質ゲート、コスト管理、現場への定着まで担います" }
   ],
   process: [
     {
@@ -38,9 +38,9 @@ const service = {
     }
   ],
   outcomes: [
-    { metric: "PoC成功率", value: "92%", label: "検証プロジェクト" },
-    { metric: "導入期間", value: "3ヶ月〜", label: "本番運用まで" },
-    { metric: "ROI改善", value: "200%+", label: "平均投資回収率" }
+    { metric: "本番データ移行", value: "91万件", label: "国家プロジェクト（GENIAC）で完遂" },
+    { metric: "検索処理", value: "約18倍", label: "表記ゆれの取りこぼしを解消し高速化" },
+    { metric: "クラウド費用", value: "月4.2万円減", label: "夜間・週末の自動停止設計" }
   ]
 };
 ---
@@ -49,9 +49,9 @@ const service = {
   <Header />
   <main>
     <PageHero
-      titleHtml={`<span class="gradient-text">生成AI</span>と<br><span class="gradient-text">データ</span>で加速する`}
+      titleHtml={`<span class="gradient-text">生成AI</span>を<br>本番まで届ける`}
       subtitleHtml={`${service.lead}<br>${service.description}`}
-      badge="AI / Data Enablement"
+      badge="Forward Deployed Engineering"
       badgeIconHtml={badgeIcon}
     />
 

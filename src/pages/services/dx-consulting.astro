@@ -8,15 +8,15 @@ import CTASection from "../../components/CTASection.astro";
 const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>`;
 
 const service = {
-  title: "新規事業・DXコンサルティング",
-  lead: "顧客価値の探索から事業運営まで、継続的に成長するDX/新規事業を共創します。",
+  title: "データ活用・新規事業支援",
+  lead: "データとAIで、次の一手を決めるところまで支援します。",
   description:
-    "市場調査・事業計画・KPI設計・オペレーション整備まで一気通貫で支援し、組織に合った変革の進め方を設計します。",
+    "KPI体系の設計・データ活用から、生成AIを使った新規事業の検証・事業計画まで、意思決定に直結する形で支援します。",
   features: [
-    { title: "顧客課題の洞察", detail: "価値提案の検証とユーザーリサーチ" },
-    { title: "事業計画・収益モデル", detail: "策定からKPI設計まで一貫サポート" },
-    { title: "業務プロセス可視化", detail: "改善計画の策定と実行支援" },
-    { title: "パートナー連携戦略", detail: "アライアンス戦略の設計と交渉支援" }
+    { title: "KPI体系の設計", detail: "経営指標から現場のアクションまでをつなぐ指標を設計します" },
+    { title: "データ活用", detail: "保有データの棚卸しと不足データの整理、分析・可視化" },
+    { title: "業務プロセスの可視化", detail: "意思決定ポイントを整理し、段階的な改善ロードマップを作ります" },
+    { title: "生成AIでの新規事業検証", detail: "市場調査・有識者インタビュー・PoCで事業性を確かめます" }
   ],
   process: [
     {
@@ -39,9 +39,9 @@ const service = {
     }
   ],
   outcomes: [
-    { metric: "事業計画策定", value: "20件+", label: "支援実績" },
-    { metric: "収益化達成率", value: "85%", label: "PoC→本番" },
-    { metric: "ROI改善", value: "150%+", label: "平均実績" }
+    { metric: "経営支援サービスの再設計", value: "11ヶ月", label: "中小企業向け・PM/業務コンサル" },
+    { metric: "人材データ活用", value: "9ヶ月", label: "Lead PM/データアナリスト" },
+    { metric: "ドメイン経験", value: "8領域", label: "教育・人材・不動産・保険・ヘルスケアほか" }
   ]
 };
 ---
@@ -50,9 +50,9 @@ const service = {
   <Header />
   <main>
     <PageHero
-      titleHtml='<span class="gradient-text">DX</span>と<br><span class="gradient-text">新規事業</span>を共創'
+      titleHtml='<span class="gradient-text">データ</span>と<span class="gradient-text">AI</span>で<br>次の一手を決める'
       subtitleHtml={`${service.lead}<br>${service.description}`}
-      badge="DX Consulting"
+      badge="Data & New Business"
       badgeIconHtml={badgeIcon}
     />
 

@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import CTASection from "../components/CTASection.astro";
+import { services as serviceContent } from "../data/content.ts";
 
 const featureCheckSvg = `
   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,7 +17,7 @@ const connectorSvg = `
   </svg>
 `;
 
-const services = [
+const serviceLayout = [
   {
     id: "ai-data",
     title: "生成AI・データ活用支援",
@@ -75,14 +76,20 @@ const services = [
     href: "/services/dx-consulting",
   },
 ];
+
+// 文言は content.ts の services を正とし、ここではアイコン等の見た目だけ持つ（二重管理をやめる）
+const services = serviceLayout.map((layout) => {
+  const c = serviceContent.find((x) => x.id === layout.id);
+  return c ? { ...layout, title: c.title, description: c.description, features: c.features } : layout;
+});
 ---
 
-<Layout title="サービス一覧 | 株式会社TECMAH - AI・データ活用とPdM支援">
+<Layout title="サービス一覧 | 株式会社TECMAH - 生成AI導入PM・FDE">
   <Header />
   <main>
     <PageHero
       titleHtml='<span class="gradient-text">サービス一覧</span>'
-      subtitleHtml="生成AIとプロダクトマネジメントの専門知識で、<br />お客様の事業成長を包括的に支援します。"
+      subtitleHtml="生成AIの導入を、PMとして企画から実装・本番運用まで。<br />フルリモートで全国の企業を支援します。"
     />
 
     <!-- Services Overview -->
