@@ -31,7 +31,7 @@ export const ceoProfile: CeoProfile = {
   name: "松浦 賢孝",
   nameKana: "マツウラ ヨシノリ",
   role: "代表取締役",
-  title: "生成AI導入PM / FDE（Forward Deployed Engineer）",
+  title: "生成AI導入PM / PdM / FDE",
   image: "/images/ceo-profile.png"
 };
 
