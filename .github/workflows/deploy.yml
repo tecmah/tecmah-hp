@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main ]
     # Remove pull_request trigger for production deployments
+  # ブログ（note）の記事一覧はビルド時に取り込むので、毎日ビルドし直して最新記事を反映する。
+  # note の予約公開が毎日 20:00 JST のため、その後の 21:30 JST（12:30 UTC）に回す。
+  schedule:
+    - cron: '30 12 * * *'
+  workflow_dispatch:
 
 # Allow only one concurrent deployment
 concurrency:

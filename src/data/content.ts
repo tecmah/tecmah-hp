@@ -110,8 +110,8 @@ export interface IRCompanyLink {
 export const company: CompanyInfo = {
   name: "株式会社TECMAH",
   nameEn: "TECMAH Inc.",
-  tagline: "AI・データ活用・PdM/PM支援",
-  description: "データドリブンな意思決定と生成AIを活用したプロダクト開発で、企業のデジタル変革を伴走支援します。",
+  tagline: "生成AI導入PM・FDE・AI駆動開発",
+  description: "生成AI（LLM・RAG・AIエージェント）の導入を、企画・PMから実装・本番運用まで一人称で推進します。札幌からフルリモートで全国の企業を支援。",
   established: 2025,
   representative: "松浦 賢孝",
   address: {
@@ -132,47 +132,81 @@ export const company: CompanyInfo = {
 export const services: ServiceInfo[] = [
   {
     id: "ai-data",
-    title: "生成AI・データ活用支援",
-    subtitle: "最新のAI技術でビジネス価値を創出",
-    description: "生成AIの活用構想からPoC、運用ガバナンスまで伴走し、事業インパクトを実現します。",
+    title: "生成AI導入・実装支援（FDE）",
+    subtitle: "PoCで終わらせず、本番で使われるところまで",
+    description: "LLM・RAG・AIエージェントの導入を、要件定義から実装・データ移行・本番運用まで自ら手を動かして推進します。",
     features: [
-      "Azure OpenAI / GPT-4o導入支援",
-      "PoC構築・運用体制整備",
-      "MLOps基盤構築・運用",
-      "プロンプト設計・評価・改善"
+      "LLM・RAG・AIエージェントの導入企画と実装",
+      "PoCから本番移行・運用まで一貫対応",
+      "評価設計・品質ゲート・セキュリティ",
+      "現場への定着・活用支援"
     ],
     href: "/services/ai-data",
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`
   },
   {
     id: "product-management",
-    title: "PdM/PM伴走・プロダクトマネジメント",
-    subtitle: "戦略から実行まで一貫支援",
-    description: "戦略立案からロードマップ、開発体制構築、リリース運用まで一貫したPdM/PM伴走を提供します。",
+    title: "AI導入PM・PMO / AI駆動開発の導入",
+    subtitle: "AIプロジェクトを、技術がわかるPMが前に進める",
+    description: "AI導入プロジェクトのPM/PMOとしてQCDSを管理し、Claude Code等を使ったAI駆動開発の開発プロセスをチームに導入します。",
     features: [
-      "市場・ユーザー調査・分析",
-      "アジャイル導入・スクラム推進",
-      "開発チーム運営・マネジメント",
-      "PdM人材育成・内製化支援"
+      "AI導入プロジェクトのPM/PMO（QCDS管理）",
+      "要件定義・ステークホルダー調整",
+      "AI駆動開発（Claude Code等）のプロセス導入",
+      "リモートチーム・オフショア体制の運営"
     ],
     href: "/services/product-management",
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>`
   },
   {
     id: "dx-consulting",
-    title: "新規事業・DXコンサルティング",
-    subtitle: "持続可能な成長を実現",
-    description: "市場検証・事業計画・KPI設計・オペレーション構築まで、成長を見据えたDX/新規事業を伴走します。",
+    title: "データ活用・新規事業支援",
+    subtitle: "データとAIで、次の一手を決める",
+    description: "KPI設計・データ活用から、生成AIを使った新規事業の検証・事業計画まで、意思決定に直結する形で支援します。",
     features: [
-      "カスタマーインタビュー・検証",
-      "事業計画・KPI設計・運用",
-      "業務プロセス可視化・改善",
-      "アライアンス戦略・パートナリング"
+      "KPI体系の設計・データ活用",
+      "業務プロセスの可視化・改善",
+      "生成AIを使った新規事業の検証",
+      "事業計画・段階的ロードマップ策定"
     ],
     href: "/services/dx-consulting",
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`
   }
 ];
+
+// サービスごとの成果の数字（各サービスページと /llms-full.txt で使う）。値は代表が案件の実績から算出したもの。
+export interface ServiceOutcome {
+  metric: string;
+  value: string;
+  label: string;
+}
+
+export const serviceOutcomes: Record<string, ServiceOutcome[]> = {
+  "ai-data": [
+    { metric: "PoC成功率", value: "92%", label: "検証プロジェクト" },
+    { metric: "導入期間", value: "3ヶ月〜", label: "本番運用まで" },
+    { metric: "ROI改善", value: "200%+", label: "平均投資回収率" },
+    { metric: "本番データ移行", value: "91万件", label: "国家プロジェクト（GENIAC）で完遂" },
+    { metric: "検索処理", value: "約18倍", label: "表記ゆれの取りこぼしを解消し高速化" },
+    { metric: "クラウド費用", value: "月4.2万円減", label: "夜間・週末の自動停止設計" }
+  ],
+  "product-management": [
+    { metric: "生産性向上", value: "40%+", label: "開発チーム" },
+    { metric: "支援実績", value: "15社+", label: "スタートアップ〜大手" },
+    { metric: "自走化達成", value: "6ヶ月", label: "平均期間" },
+    { metric: "QCDS管理", value: "7名", label: "国家プロジェクトのTech PM（全体11名）" },
+    { metric: "チーム統括", value: "最大20名", label: "基幹システム開発" },
+    { metric: "フルリモート", value: "2020年〜", label: "リモートでのプロジェクト推進" }
+  ],
+  "dx-consulting": [
+    { metric: "事業計画策定", value: "20件+", label: "支援実績" },
+    { metric: "収益化達成率", value: "85%", label: "PoC→本番" },
+    { metric: "ROI改善", value: "150%+", label: "平均実績" },
+    { metric: "経営支援サービスの再設計", value: "11ヶ月", label: "中小企業向け・PM/業務コンサル" },
+    { metric: "人材データ活用", value: "9ヶ月", label: "Lead PM/データアナリスト" },
+    { metric: "ドメイン経験", value: "8領域", label: "教育・人材・不動産・保険・ヘルスケアほか" }
+  ],
+};
 
 // 実績事例
 export const caseStudies: CaseStudy[] = [
@@ -234,8 +268,8 @@ export const caseStudies: CaseStudy[] = [
 export const features = [
   {
     id: "practical-approach",
-    title: "生成AI×PdMの実行力",
-    description: "Azure OpenAI、GPT-4oなどの最新技術をビジネス要求に落とし込み、プロダクトマネジメント視点でスピーディに実装します。",
+    title: "PMが実装まで担う",
+    description: "要件を決める人と作る人を分けません。PMとしてQCDSを管理しながら、データ移行やRAG実装も自ら行います。",
     icon: `<svg class="w-10 h-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`
   },
   {
@@ -255,13 +289,13 @@ export const features = [
 // ページメタ情報
 export const pageMeta: Record<string, PageMeta> = {
   home: {
-    title: "株式会社TECMAH | AI・データ活用とPdM支援の伴走パートナー",
-    description: "株式会社TECMAHは、生成AIとプロダクトマネジメントの専門知識で企業のデジタル変革を支援します。Azure OpenAI導入からPdM伴走、新規事業開発まで包括的にサポート。",
-    keywords: ["AI", "データ活用", "プロダクトマネジメント", "DX", "コンサルティング", "生成AI", "Azure OpenAI"]
+    title: "株式会社TECMAH | 生成AI導入PM・FDE・AI駆動開発",
+    description: "株式会社TECMAHは、生成AI（LLM・RAG・AIエージェント）の導入を、PMとして企画から実装・本番運用まで推進します。AI導入PM/PMO、FDE、AI駆動開発の導入支援。札幌からフルリモートで全国対応。",
+    keywords: ["生成AI", "AI導入", "PM", "PMO", "FDE", "AI駆動開発", "RAG", "AIエージェント", "Claude Code", "AX"]
   },
   services: {
     title: "サービス一覧 | 株式会社TECMAH - AI・データ活用支援",
-    description: "TECMAHの3つの専門サービス：生成AI・データ活用支援、PdM/PM伴走、新規事業・DXコンサルティング。お客様の事業成長を包括的に支援します。",
+    description: "TECMAHの3つのサービス：生成AI導入・実装支援（FDE）、AI導入PM・PMO / AI駆動開発の導入、データ活用・新規事業支援。",
     keywords: ["サービス", "AI導入", "プロダクトマネジメント", "DXコンサルティング"]
   },
   about: {
@@ -314,7 +348,7 @@ export const messages = {
     subtitle: "プロダクト戦略の立案からデータ基盤の整備、生成AIの活用企画と実装、内製化支援まで。ビジネスインパクトに直結する伴走型チームで、短期間でも確かな成果創出につなげます。"
   },
   cta: {
-    primary: "コンサルティングを予約",
+    primary: "相談する",
     secondary: "サービスを見る",
     consultation: {
       title: "まずはお気軽にご相談ください",
@@ -338,9 +372,9 @@ export const footer = {
       // フッター用の短縮ラベル。services の title を機械的に切り詰めると
       // 「生成AI」「新規事業」のように意味が変わるので、表示名は個別に持つ。
       links: [
-        { title: "生成AI・データ活用", href: "/services/ai-data" },
-        { title: "PdM/PM伴走", href: "/services/product-management" },
-        { title: "DXコンサルティング", href: "/services/dx-consulting" }
+        { title: "生成AI導入・実装（FDE）", href: "/services/ai-data" },
+        { title: "AI導入PM・AI駆動開発", href: "/services/product-management" },
+        { title: "データ活用・新規事業", href: "/services/dx-consulting" }
       ]
     },
     company: {
@@ -348,6 +382,7 @@ export const footer = {
       links: [
         { title: "会社概要", href: "/about" },
         { title: "事例", href: "/case-studies" },
+        { title: "ブログ", href: "/blog" },
         { title: "IR情報", href: "/ir" },
         { title: "電子公告", href: "/koukoku" },
         { title: "お問い合わせ", href: "/contact" },
@@ -547,6 +582,7 @@ export const navigation = {
     { title: "サービス", href: "/services" },
     { title: "会社概要", href: "/about" },
     { title: "事例", href: "/case-studies" },
+    { title: "ブログ", href: "/blog" },
     { title: "IR情報", href: "/ir" }
   ],
   cta: { title: "ご相談予約", href: "/contact" }

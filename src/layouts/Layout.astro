@@ -8,7 +8,7 @@ export interface Props {
   ogImage?: string;
 }
 
-const { title, description = "株式会社TECMAHは、AI・データ活用・PdM/PM支援を行うスタートアップです。", ogImage = "/og-default.jpg" } = Astro.props;
+const { title, description = "株式会社TECMAHは、生成AI（LLM・RAG・AIエージェント）の導入をPMとして企画から実装・本番運用まで推進する会社です。", ogImage = "/og-default.jpg" } = Astro.props;
 
 // Only load Speed Insights in production
 const isProduction = import.meta.env.PROD;
@@ -21,6 +21,8 @@ const isProduction = import.meta.env.PROD;
   <meta name="description" content={description} />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- AI（LLM・検索AI）向けの会社情報。人向けページの詳細版 -->
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <meta name="generator" content={Astro.generator} />
   
   <!-- SEO Meta Tags -->

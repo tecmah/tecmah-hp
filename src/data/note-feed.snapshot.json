@@ -1,0 +1,89 @@
+{
+  "fetchedAt": "2026-12-17T10:00:00+09:00",
+  "items": [
+    {
+      "title": "中小企業が生成AIに業務選びを相談しても社内判断は残る",
+      "link": "https://note.com/tecmah/n/ndfbaaab93b2f",
+      "pubDate": "2026-12-16T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/347920215/rectangle_large_type_2_477c41d66da3ea436aa42c03c2636c39.png?width=800",
+      "excerpt": "生成 AI に詳しい人がいない会社の経営者や兼任担当者にとって、AI に試す業務を選んでもらうことと、会社で試行を始められることは別です。"
+    },
+    {
+      "title": "AIにフォルダ作業を任せる前に、Gitとコピーで戻る範囲を比べる",
+      "link": "https://note.com/tecmah/n/n77fbe8123a63",
+      "pubDate": "2026-12-15T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/347406009/rectangle_large_type_2_89957e5c669f61564da43cf5c189a443.png?width=800",
+      "excerpt": "AI に任せる前に、保存されている内容と時点を確かめる"
+    },
+    {
+      "title": "GPT-6.3 Astraで何が変わった？6.2との違いを仕事別に比較",
+      "link": "https://note.com/tecmah/n/na404daaf9179",
+      "pubDate": "2026-12-15T11:23:52+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/349948893/rectangle_large_type_2_52fb647cf6af0f0acebe5b6903fd8448.png?width=800",
+      "excerpt": "OpenAI の発表と公式仕様をもとに、仕事ごとの違いを比べます。"
+    },
+    {
+      "title": "Claude Codeの認証表示は請求先の証明にならない",
+      "link": "https://note.com/tecmah/n/n6beca0243028",
+      "pubDate": "2026-12-14T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/346925225/rectangle_large_type_2_f918b4da583a52e3f8b121021ce390bf.png?width=800",
+      "excerpt": "仕事用と個人用で Claude Code の設定フォルダをすでに分けている人は、作業前に読み取り専用のコマンドで設定先と認証状態を確認できます。"
+    },
+    {
+      "title": "Claude Codeの利用制限は、質問の回数だけでは決まらない",
+      "link": "https://note.com/tecmah/n/n8dddcf8cf4da",
+      "pubDate": "2026-12-13T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/345010128/rectangle_large_type_2_9176c474b014e725f1cd0505296161f1.png?width=800",
+      "excerpt": "Claude Code は質問のたびに会話の履歴を丸ごと送り、続けて使う間は一時保存から読み直しています。"
+    },
+    {
+      "title": "NotebookLMの回答は有料で長くなる？確認した公式情報では不明",
+      "link": "https://note.com/tecmah/n/nc80f09702887",
+      "pubDate": "2026-12-12T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/343614153/rectangle_large_type_2_48d5c39a84433a10203f740774db95a5.png?width=800",
+      "excerpt": "NotebookLM の無料版と有料版を比べるときは、資料を置ける件数、AI を使える量、回答の文字数を分けて考えます。"
+    },
+    {
+      "title": "Grok Buildに改名したCursor、エディタと料金はどうなった",
+      "link": "https://note.com/tecmah/n/n957e56c18b24",
+      "pubDate": "2026-12-11T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/344564883/rectangle_large_type_2_25f771d2768aa06d97e367fc7b6f9c30.png?width=800",
+      "excerpt": "Cursor が Grok Build に改名しても、使っていたアプリは引き続き使え、料金プランも自動では切り替わりません。"
+    },
+    {
+      "title": "Claudeに作業手順を短く要約させると、例外条件は残るか",
+      "link": "https://note.com/tecmah/n/n3205afbcec7a",
+      "pubDate": "2026-12-10T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/343176221/rectangle_large_type_2_1ba27ae83f8951dc7bd11aa40ec3ac2f.png?width=800",
+      "excerpt": "例外を残す指示だけでは、600 字の上限は守れませんでした。"
+    },
+    {
+      "title": "個人のChatGPTでも、会社のPCでは入力が記録されることがある",
+      "link": "https://note.com/tecmah/n/nf02c9bdbe81c",
+      "pubDate": "2026-12-09T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/342633569/rectangle_large_type_2_89e5a843ba35e31283336f859dc83514.png?width=800",
+      "excerpt": "個人のメールアドレスで契約した ChatGPT の会話を、会社が ChatGPT の管理画面から読むことはできません。"
+    },
+    {
+      "title": "AIに発送案内を校正させたら、発送までの時間を短くする約束が加わった",
+      "link": "https://note.com/tecmah/n/nb9519ab7ef79",
+      "pubDate": "2026-12-08T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/342633512/rectangle_large_type_2_a77280876eaec0980b2216b606e9d3af.png?width=800",
+      "excerpt": "AI で業務案内の定型表現を直すとき、元の条件が残っているだけでは照合を終えられません。"
+    },
+    {
+      "title": "生成AIの時短効果を測りたいなら、使わない回も記録する",
+      "link": "https://note.com/tecmah/n/nda99e3098865",
+      "pubDate": "2026-12-06T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/342162494/rectangle_large_type_2_3926fa80eb44acf150975dd74423badf.png?width=800",
+      "excerpt": "生成 AI の効果は、導入後からでも測り始められます。ただし、導入前に人がかけていた時間は、記録がなければあとから測れません。"
+    },
+    {
+      "title": "AI回答を社内資料へ写す前に、引用先と適用条件を確かめる",
+      "link": "https://note.com/tecmah/n/n39a8f477f921",
+      "pubDate": "2026-12-04T20:00:00+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/343603818/rectangle_large_type_2_edb1948915e8f85c6d040a80d3f5429f.png?width=800",
+      "excerpt": "AI の回答を社内資料へ写す前に、一文を取り出して引用 URL を開きます。"
+    }
+  ]
+}

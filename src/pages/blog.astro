@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+import NoteArticleCard from "../components/NoteArticleCard.astro";
+import { getNoteArticles, NOTE_PROFILE_URL } from "../data/note-feed";
+
+const articles = await getNoteArticles(18);
+
+const badgeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`;
+---
+
+<Layout
+  title="ブログ | 株式会社TECMAH - 生成AIを仕事で試した記録"
+  description="株式会社TECMAHの代表が、Claude・ChatGPT・Geminiなどの生成AIを実際の仕事で試した記録。かかった時間・費用・失敗まで数字で残し、公式資料まで確かめて書いています。"
+>
+  <Header />
+  <main>
+    <PageHero
+      titleHtml={`<span class="gradient-text">ブログ</span>`}
+      subtitleHtml={`生成AIを自分の仕事で実際に試した記録です。<br />かかった時間・費用・失敗まで数字で残し、公式の資料まで確かめて書いています。`}
+      badge="AIを仕事で試した記録"
+      badgeIconHtml={badgeIcon}
+    />
+
+    <section class="section">
+      <div class="container">
+        <ul class="blog-grid" role="list">
+          {articles.map((article) => (
+            <li>
+              <NoteArticleCard article={article} />
+            </li>
+          ))}
+        </ul>
+
+        <div class="blog-more">
+          <a href={NOTE_PROFILE_URL} class="blog-more-link" target="_blank" rel="noopener">
+            すべての記事を note で読む
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      titleHtml="AI導入の進め方を<br>一緒に考えませんか"
+      subtitleHtml="記事で書いているような検証を、御社の業務でも一緒に進められます。"
+      primaryText="相談する"
+      primaryHref="/contact"
+      secondaryText="サービスを見る"
+      secondaryHref="/services"
+    />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-more {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .blog-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(16, 163, 127, 0.6);
+    color: #34d399;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .blog-more-link:hover {
+    background: rgba(16, 163, 127, 0.12);
+  }
+</style>

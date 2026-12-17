@@ -1,0 +1,85 @@
+---
+// ブログ（note）記事のカード。記事本体は note 側にあるので、リンクは外部リンクとして新しいタブで開く。
+import { formatJaDate, type NoteArticle } from "../data/note-feed";
+
+interface Props {
+  article: NoteArticle;
+}
+
+const { article } = Astro.props;
+---
+
+<a href={article.link} class="note-card" target="_blank" rel="noopener">
+  {article.thumbnail ? (
+    <img class="note-thumb" src={article.thumbnail} alt="" loading="lazy" width="800" height="419" />
+  ) : (
+    <div class="note-thumb note-thumb-empty" aria-hidden="true">TECMAH</div>
+  )}
+  <div class="note-body">
+    <time class="note-date" datetime={article.pubDate}>{formatJaDate(article.pubDate)}</time>
+    <h3 class="note-title">{article.title}</h3>
+    {article.excerpt && <p class="note-excerpt">{article.excerpt}</p>}
+  </div>
+</a>
+
+<style>
+  .note-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .note-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 163, 127, 0.5);
+  }
+
+  .note-thumb {
+    width: 100%;
+    aspect-ratio: 1.91 / 1;
+    object-fit: cover;
+    background: #111827;
+  }
+
+  .note-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .note-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .note-date {
+    font-size: 0.8rem;
+    color: #9ca3af;
+  }
+
+  .note-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .note-excerpt {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #d1d5db;
+  }
+</style>
